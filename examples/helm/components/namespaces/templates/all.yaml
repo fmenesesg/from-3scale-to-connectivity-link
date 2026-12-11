@@ -21,6 +21,7 @@ metadata:
   name: rhbk-operator
   annotations:
     argocd.argoproj.io/sync-wave: "1"
+{{- if .Values.createWorkshopExtraNamespaces | default false }}
 ---
 apiVersion: v1
 kind: Namespace
@@ -45,6 +46,7 @@ metadata:
   name: devspaces
   annotations:
     argocd.argoproj.io/sync-wave: "1"
+{{- end }}
 ---
 apiVersion: v1
 kind: Namespace
@@ -74,6 +76,7 @@ metadata:
     istio.io/dataplane-mode: ambient
     istio-discovery: enabled
     pod-security.kubernetes.io/enforce: privileged
+{{- if .Values.createWorkshopExtraNamespaces | default false }}
 ---
 apiVersion: v1
 kind: Namespace
@@ -93,6 +96,7 @@ metadata:
   labels:
     managed-by: n8n-workflow
     purpose: test-databases
+{{- end }}
 ---
 apiVersion: v1
 kind: Namespace
@@ -102,16 +106,17 @@ metadata:
     argocd.argoproj.io/sync-wave: "1"
 # ============================================================
 # Per-User Namespaces (dynamic, driven by .Values.userCount)
-# Each user gets two namespaces:
-#   - userN-devspaces  (developer workspace)
+# Each user gets:
+#   - userN-devspaces  (when createDevspacesNamespaces)
 #   - userN-neuralbank (application deployments)
-# Each namespace includes: admin RoleBinding + ArgoCD RoleBinding + pipeline RoleBinding
 # ============================================================
 {{- $userCount := .Values.userCount | default 200 | int }}
+{{- $createDevspaces := .Values.createDevspacesNamespaces | default false }}
 {{- range $i := until $userCount }}
 {{- $user := printf "user%d" (add1 $i) }}
 {{- $devNs := printf "%s-devspaces" $user }}
 {{- $appNs := printf "%s-neuralbank" $user }}
+{{- if $createDevspaces }}
 ---
 apiVersion: v1
 kind: Namespace
@@ -171,6 +176,7 @@ subjects:
 - kind: ServiceAccount
   name: pipeline
   namespace: {{ $devNs }}
+{{- end }}
 ---
 apiVersion: v1
 kind: Namespace

@@ -1,3 +1,4 @@
+{{- if .Values.features.opentelemetry }}
 # openshift-opentelemetry-operator namespace is created by subscriptions template when namespace != openshift-operators.
 # Alternatively use openshift-operators (no OperatorGroup needed).
 ---
@@ -32,3 +33,4 @@ spec:
   name: opentelemetry-product
   source: redhat-operators
   sourceNamespace: openshift-marketplace
+{{- end }}

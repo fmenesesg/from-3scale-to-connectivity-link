@@ -1,3 +1,4 @@
+{{- if .Values.features.pipelines }}
 ---
 apiVersion: operators.coreos.com/v1alpha1
 kind: Subscription
@@ -12,3 +13,4 @@ spec:
   name: openshift-pipelines-operator-rh
   source: redhat-operators
   sourceNamespace: openshift-marketplace
+{{- end }}

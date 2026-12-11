@@ -190,6 +190,8 @@ spec:
     helm:
       valuesObject:
         userCount: {{ $.Values.userCount | default 200 }}
+        createDevspacesNamespaces: false
+        createWorkshopExtraNamespaces: false
     {{- else if eq .path "devspaces" }}
     helm:
       valuesObject:
@@ -201,6 +203,7 @@ spec:
         clusterDomain: {{ $domain }}
         channel: {{ $.Values.connectivityLink.operators.channel | quote }}
         version: {{ $.Values.connectivityLink.operators.version | quote }}
+        features: {{ $.Values.connectivityLink.operators.features | toJson }}
         subscriptions: {{ $.Values.connectivityLink.operators.subscriptions | toJson }}
     {{- else if eq .path "llm-serving" }}
     helm:

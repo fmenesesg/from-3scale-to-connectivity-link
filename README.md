@@ -68,6 +68,20 @@ This repository provisions a complete migration workshop environment on OpenShif
 | **Migration Toolkit RHCL** | Guided Mushino GUI for 3scale → Connectivity Link (`helmApps.migration-toolkit-rhcl`). Docs: [Everything-is-Code/migration-toolkit-rhcl](https://github.com/Everything-is-Code/migration-toolkit-rhcl) |
 | **Kuadrant Console** | OpenShift Console plugin for Connectivity Link (`connectivityLink.apps` → `kuadrant-console`). Source: [gateway-smashes/kuadrant-console](https://github.com/gateway-smashes/kuadrant-console) |
 
+### Slim profile (OCP 4.22)
+
+Default `examples/helm/values.yaml` targets a **single-user** RHCL + RHBK stack on OpenShift 4.22:
+
+| Item | Value |
+|------|-------|
+| **RHCL** | channel `stable` (1.5) via `rhcl-operator` |
+| **RHBK** | channel `stable-v26.6` (Keycloak CRs `k8s.keycloak.org/v2beta1`) |
+| **OSSM** | `servicemeshoperator3` channel `stable` |
+| **Operators channel** | `stable-4.22` / version label `4.22.0` |
+| **userCount** | `1` (one oauth user + `user1-neuralbank`) |
+| **Enabled apps** | namespaces, openshift-gitops, operators (slim), servicemeshoperator3, rhbk, rhcl-operator, oauth-users, kuadrant-console |
+| **Disabled** | 3scale-operator, workshop-registration, showroom, apishift, migration-toolkit |
+
 ### Migration strategies deep dive
 
 This quickstart ships **four strategies**. The **Developer Hub Golden Path** is the GitOps Software Template. **APIShift** and **Migration Toolkit** perform the same 3scale → Connectivity Link migration; APIShift additionally supports **AI models** (via `litemaas`) and Developer Hub catalog registration. **Kuadrant Console** covers day-2 API product / key / metrics operations.

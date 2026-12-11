@@ -18,15 +18,45 @@ argocd:
 # ============================================================
 # Connectivity Link (vendored from GitLab connectivity-link)
 # One Argo CD Application per entry; paths under components/*
+#
+# Slim OCP 4.22 profile:
+#   RHCL 1.5 (stable) + RHBK 26.6 (stable-v26.6) + OSSM via
+#   servicemeshoperator3 (stable) + kuadrant-console; no 3scale /
+#   showroom / workshop-registration.
 # ============================================================
 connectivityLink:
   mcpToken: "IpIbd50gbMb1p2+iCigrhkm21pZwbn0g"
   argocdMcpToken: ""
   threescaleAccessToken: "placeholder-set-in-argocd"
   operators:
-    channel: stable-4.20
-    version: 4.20.4
-    subscriptions: []
+    channel: stable-4.22
+    version: "4.22.0"
+    features:
+      rhbk: true
+      rhcl: true
+      servicemesh: false   # installed via connectivityLink.apps servicemeshoperator3
+      rhdh: false
+      pipelines: false
+      devspaces: false
+      imagePuller: false
+      opentelemetry: false
+      tempo: false
+      consoleLinks: true
+      enableConsolePlugins: true
+    # Observability useful for RHCL ops
+    subscriptions:
+      - name: cluster-observability-operator
+        namespace: openshift-cluster-observability-operator
+        channel: stable
+        source: redhat-operators
+      - name: grafana-operator
+        namespace: openshift-operators
+        channel: v5
+        source: community-operators
+      - name: kiali-ossm
+        namespace: openshift-operators
+        channel: stable
+        source: redhat-operators
 
   # Argo CD Applications (order via sync-wave on Application metadata)
   apps:
@@ -95,7 +125,7 @@ connectivityLink:
       selfHeal: true
       skipDryRunOnMissingResource: true
     - id: 3scale-operator
-      enabled: true
+      enabled: false
       path: 3scale-operator
       destinationNamespace: 3scale-system
       syncWave: "3"
@@ -103,7 +133,7 @@ connectivityLink:
       selfHeal: true
       skipDryRunOnMissingResource: true
     - id: workshop-registration
-      enabled: true
+      enabled: false
       path: workshop-registration
       destinationNamespace: showroom
       syncWave: "10"
@@ -158,7 +188,7 @@ connectivityLink:
 # ============================================================
 # User Scaling
 # ============================================================
-userCount: 10
+userCount: 1
 
 # ============================================================
 # Workshop Registration Portal
@@ -185,7 +215,7 @@ components:
 
   # --- Showroom Lab Guide ---
   showroom:
-    enabled: true
+    enabled: false
     namespace: showroom
     name: showroom
     content:

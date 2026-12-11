@@ -1,3 +1,4 @@
+{{- if .Values.features.rhcl }}
 # kuadrant-system namespace is created by namespaces/namespaces.yaml (sync-wave 1).
 ---
 apiVersion: operators.coreos.com/v1alpha2
@@ -22,3 +23,4 @@ spec:
   name: rhcl-operator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
+{{- end }}
