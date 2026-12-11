@@ -1,3 +1,4 @@
+{{- if .Values.features.rhbk }}
 apiVersion: operators.coreos.com/v1alpha2
 kind: OperatorGroup
 metadata:
@@ -17,10 +18,10 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "3"
 spec:
-  channel: stable-v26.4
-  # Pin to RHBK 26.4; verify: oc get packagemanifest rhbk-operator -n openshift-marketplace -o jsonpath='{.status.channels[*].currentCSV}'
-  startingCSV: rhbk-operator.v26.4.9-opr.1
+  # RHBK 26.6 channel; Automatic installPlan picks latest CSV on channel
+  channel: stable-v26.6
   installPlanApproval: Automatic
   name: rhbk-operator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
+{{- end }}

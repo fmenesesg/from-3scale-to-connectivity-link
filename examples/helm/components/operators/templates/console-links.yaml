@@ -1,3 +1,4 @@
+{{- if .Values.features.consoleLinks }}
 {{- $domain := .Values.clusterDomain | default "apps.cluster.example.com" }}
 ---
 apiVersion: console.openshift.io/v1
@@ -97,59 +98,4 @@ spec:
   applicationMenu:
     section: Workshop Tools
     imageURL: https://backstage.io/logo_assets/svg/Icon_Teal.svg
----
-apiVersion: console.openshift.io/v1
-kind: ConsoleLink
-metadata:
-  name: mailpit-link
-  annotations:
-    argocd.argoproj.io/sync-wave: "5"
-spec:
-  href: https://n8n-mailpit-openshift-lightspeed.{{ $domain }}
-  location: ApplicationMenu
-  text: Mailpit
-  applicationMenu:
-    section: Workshop Tools
-    imageURL: https://fonts.gstatic.com/s/i/materialiconsoutlined/mail/v6/24px.svg
----
-apiVersion: console.openshift.io/v1
-kind: ConsoleLink
-metadata:
-  name: 3scale-admin-link
-  annotations:
-    argocd.argoproj.io/sync-wave: "5"
-spec:
-  href: https://3scale-admin.{{ $domain }}
-  location: ApplicationMenu
-  text: 3scale Admin Portal
-  applicationMenu:
-    section: API Management
-    imageURL: https://avatars.githubusercontent.com/u/808058?s=200
----
-apiVersion: console.openshift.io/v1
-kind: ConsoleLink
-metadata:
-  name: apishift-link
-  annotations:
-    argocd.argoproj.io/sync-wave: "5"
-spec:
-  href: https://gateforge-gateforge.{{ $domain }}
-  location: ApplicationMenu
-  text: ApiShift
-  applicationMenu:
-    section: API Management
-    imageURL: https://everything-is-code.github.io/apishift/assets/logo.svg
----
-apiVersion: console.openshift.io/v1
-kind: ConsoleLink
-metadata:
-  name: migration-toolkit-rhcl-link
-  annotations:
-    argocd.argoproj.io/sync-wave: "5"
-spec:
-  href: https://migration-toolkit.{{ $domain }}
-  location: ApplicationMenu
-  text: Migration Toolkit RHCL
-  applicationMenu:
-    section: API Management
-    imageURL: https://raw.githubusercontent.com/fmenesesg/from-3scale-to-connectivity-link/main/docs/assets/images/kuadrant-logo.svg
+{{- end }}

@@ -36,13 +36,17 @@ examples/helm/
 ```
 Connectivity-link manifests are **vendored** from [connectivity-link](https://gitlab.com/Everything-is-Code/connectivity-link): plain YAML directories were rendered with `kubectl kustomize` into `templates/all.yaml` where applicable; the `operators` and `neuralbank-stack` upstream Helm charts were copied as subcharts.
 
+### Slim profile (OCP 4.22)
+
+`values.yaml` defaults to a slim single-user stack: **RHCL 1.5** (`stable`), **RHBK 26.6** (`stable-v26.6`, Keycloak `v2beta1`), **OSSM 3.x** via `servicemeshoperator3` (`stable`), `userCount: 1`, **kuadrant-console** on. 3scale, showroom, workshop-registration, RHDH, Dev Spaces, and Pipelines are off. Operators chart feature flags live under `connectivityLink.operators.features`.
+
 ## Configuration
 
 | Area | Purpose |
 |------|---------|
 | `gitops.repoUrl`, `gitops.revision`, `gitops.basePath` | Git source Argo CD uses for every child `Application` |
 | `connectivityLink.apps[]` | Toggle each connectivity-link app, destination namespace, prune, sync-wave |
-| `connectivityLink.operators` | `channel`, `version`, `subscriptions` passed to `connectivity-link-operators` |
+| `connectivityLink.operators` | `channel`, `version`, `features`, `subscriptions` passed to `operators` |
 | `connectivityLink.neuralbank` | Values merged into `connectivity-link-neuralbank-stack`; Keycloak URLs are overridden from `deployer.domain` |
 | `litemaas.*` | Single LLM source (RHDP injects `apiKey`). Propagated to OLS, Developer Hub Lightspeed, openshift-mcp-server LiteLLM, ApiShift `ai.*`, and `apishift-secrets` (`gateforge-ai-secret`). Defaults: MaaS RHDP endpoint + `qwen3-14b`. Never commit real API keys. |
 | `maas.*` / `lightspeed.*` | Legacy fallbacks if `litemaas.*` is empty |

@@ -1,3 +1,4 @@
+{{- if .Values.features.enableConsolePlugins }}
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -101,3 +102,4 @@ spec:
           oc patch console.operator.openshift.io cluster --type=merge \
             -p "{\"spec\":{\"plugins\":$JSON_ARRAY}}"
           echo "Console plugins enabled: $MERGED"
+{{- end }}

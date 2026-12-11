@@ -1,3 +1,6 @@
 # Vendored from https://gitlab.com/Everything-is-Code/connectivity-link (namespaces)
+# Slim profile defaults: single user, no Dev Spaces / workshop extras
 enabled: true
-userCount: 200
+userCount: 1
+createDevspacesNamespaces: false
+createWorkshopExtraNamespaces: false
